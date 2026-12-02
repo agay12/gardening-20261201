@@ -55,7 +55,7 @@ export function act(world, tileIndex = null, toolOverride = null) {
   const name = tool.key;
   if (name === 'hoe') {
     if (tile.state === 'grass') {
-      tile.state = 'tilled'; world.stats.tilled++;
+      tile.state = 'tilled'; tile.weed = false; world.stats.tilled++;
       world.audio.dig(); p.spawn(c.x, c.y + 24, 'dirt', 10, { spread: 70 });
       return true;
     }
@@ -129,8 +129,8 @@ export function refillCan(world) {
   if (world.water >= world.waterMax) { world.audio.deny(); return false; }
   world.water = world.waterMax;
   world.audio.splash();
-  world.particles.spawn(96, 600, 'drop', 14, { spread: 60, vy: -80 });
-  world.particles.float(96, 560, 'can refilled', '#4a9ecf');
+  world.particles.spawn(1176, 600, 'drop', 14, { spread: 60, vy: -80 });
+  world.particles.float(1176, 560, 'can refilled', '#4a9ecf');
   return true;
 }
 

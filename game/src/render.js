@@ -435,8 +435,8 @@ function drawTopBar(ctx, world, t) {
   label(ctx, 'can', 900, 58, 11, '#b8ac90');
 
   // weather + season ends note
-  weatherIcon(ctx, cal.weather, 1100, 32, 12);
-  label(ctx, cal.weather === 'rain' ? 'rain waters all beds' : 'water beds before dusk', 1126, 37, 13, '#cfc4a6');
+  weatherIcon(ctx, cal.weather, 1064, 32, 12);
+  label(ctx, cal.weather === 'rain' ? 'rain waters all' : 'water before dusk', 1086, 37, 13, '#cfc4a6');
   ctx.fillStyle = 'rgba(251,243,223,0.16)';
   ctx.fillRect(0, 62, 1280, 2);
 }
@@ -503,23 +503,23 @@ function drawToolBelt(ctx, world, t) {
 
 function drawPouches(ctx, world) {
   // seed pouch + harvest basket along the bottom of the garden
-  const y = 648;
+  const y = 640;
   ctx.fillStyle = 'rgba(43,34,26,0.82)';
-  rr(ctx, 210, y, 860, 58, 14); ctx.fill();
+  rr(ctx, 210, y, 850, 58, 14); ctx.fill();
   label(ctx, 'seed pouch', 228, y + 22, 13, '#e8ddc4', 'left', '700');
   CROPS.forEach((crop, i) => {
-    const x = 330 + i * 92;
+    const x = 320 + i * 86;
     ctx.fillStyle = crop.hue;
     ctx.beginPath(); ctx.arc(x, y + 18, 7, 0, Math.PI * 2); ctx.fill();
-    label(ctx, `${world.sown[crop.key] ?? 0} sown`, x, y + 44, 11, '#cfc4a6', 'center');
     label(ctx, crop.name.toLowerCase(), x + 14, y + 22, 10, '#b8ac90', 'left');
+    label(ctx, `${world.sown[crop.key] ?? 0} sown`, x, y + 44, 11, '#cfc4a6', 'center');
   });
-  const bx = 830;
+  const bx = 828;
   ctx.fillStyle = PAL.paper;
-  rr(ctx, bx, y + 8, 224, 40, 10); ctx.fill();
+  rr(ctx, bx, y + 8, 218, 40, 10); ctx.fill();
   label(ctx, 'harvest basket', bx + 10, y + 24, 12, PAL.ink, 'left', '700');
   const items = CROPS.map((c) => `${c.key[0]}${world.basket[c.key] ?? 0}`).join('  ');
-  label(ctx, `${items}  ·  ${Object.values(world.basket).reduce((a, b) => a + b, 0)} picked`, bx + 10, y + 40, 12, '#5a5142');
+  label(ctx, `${items} · ${Object.values(world.basket).reduce((a, b) => a + b, 0)} picked`, bx + 10, y + 40, 12, '#5a5142');
 }
 
 function drawReportAndHints(ctx, world) {
@@ -531,11 +531,11 @@ function drawReportAndHints(ctx, world) {
     label(ctx, cal.report, 630, 118, 15, PAL.ink, 'center', '600');
   }
   if (world.hint) {
-    label(ctx, world.hint, 640, 706, 14, PAL.paper, 'center');
+    label(ctx, world.hint, 640, 714, 13, PAL.paper, 'center');
     world.hint = '';
   } else {
     const tool = TOOLS[world.tool];
-    label(ctx, `${tool.name} — ${tool.tip}`, 640, 708, 13, 'rgba(251,243,223,0.75)', 'center');
+    label(ctx, `${tool.name} — ${tool.tip}`, 640, 714, 12, 'rgba(43,34,26,0.85)', 'center');
   }
   // combo banner
   if (world.combo.timer > 0 && world.combo.count > 1) {
@@ -569,7 +569,7 @@ function drawParticles(ctx, world) {
   for (const f of world.particles.floaters) {
     const a = 1 - f.age / f.life;
     ctx.globalAlpha = a;
-    label(ctx, f.text, f.x, f.y, 17, f.hue ?? PAL.paper, 'center', '800');
+    label(ctx, f.text, f.x, f.y, 19, f.hue ?? PAL.paper, 'center', '800');
   }
   ctx.globalAlpha = 1;
 }
@@ -610,7 +610,7 @@ function drawTitle(ctx, world, t) {
   label(ctx, `press Enter or click to begin`, 640, 420, 26, PAL.paper, 'center', '700');
   label(ctx, 'arrows/WASD move · 1–9 pick a tool · Space acts · N sleeps · P pause · M mute', 640, 470, 15, '#f2ecdc', 'center');
   label(ctx, 'or click a bed to act, and tap the tool belt on the left', 640, 495, 14, 'rgba(242,236,220,0.85)', 'center');
-  label(ctx, 'watch the weather, water before dusk, and shoo the crow', 640, 660, 15, 'rgba(43,34,26,0.75)', 'center');
+  label(ctx, 'watch the weather, water before dusk, and shoo the crow', 640, 700, 15, 'rgba(43,34,26,0.75)', 'center');
 }
 
 function drawEnd(ctx, world) {

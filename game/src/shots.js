@@ -70,9 +70,9 @@ function stageHarvest(world) {
   const radish = CROPS[0];
   world.combo = { count: 2, timer: 2.1, lastTile: 19 };
   world.tool = 8; // harvest basket in hand
-  world.cursor = { x: 3, y: 3 };
+  world.cursor = { x: 1, y: 3 };
   world.particles.spawn(268 + 1 * 108 + 54, 150 + 3 * 108 + 40, 'spark', 14, { spread: 110, hue: radish.hue });
-  world.particles.float(268 + 1 * 108 + 54, 150 + 3 * 108 + 10, '+21g ×1.5', '#f4b942');
+  world.particles.float(268 + 1 * 108 + 54, 150 + 3 * 108 - 22, '+21g ×1.5', '#f4b942');
   world.particles.spawn(268 + 3 * 108 + 54, 150 + 3 * 108 + 40, 'leaf', 6, { spread: 80, hue: radish.leaf });
 }
 
@@ -95,7 +95,7 @@ export function setShot(world, name) {
   if (name === 'title') { world.screen = 'title'; return; }
   const stage = STAGES[name];
   if (!stage) return;
-  startSeason(world, () => world.calendar);
+  startSeason(world, () => createCalendar(makeRng((world.seed ^ 0x51ed270b) >>> 0)));
   stage(world);
   world.frozen = true;
 }

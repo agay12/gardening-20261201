@@ -59,7 +59,7 @@ export function createInput(canvas) {
     if (slot >= 0) { input.toolSelected = slot; return; }
     const tile = tileFromEvent(e);
     if (tile !== null) { input.pointerTile = tile; input.actPressed = true; }
-    else if (py > 620 && px < 170) { input.pointerTile = 'well'; input.actPressed = true; }
+    else if (py > 560 && px > 1080) { input.pointerTile = 'well'; input.actPressed = true; }
     else input.startPressed = true;   // tap anywhere else starts / dismisses
   });
 

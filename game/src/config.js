@@ -11,7 +11,7 @@ export const GRID = { cols: 6, rows: 4 };
 export const TILE = 108;           // bed tile size in canvas px
 export const BOARD = { x: 268, y: 150 };  // top-left of the garden grid
 
-export const WATER_MAX = 8;        // watering-can charges before a well refill
+export const WATER_MAX = 10;       // watering-can charges before a well refill
 export const START_GOLD = 30;
 export const COMBO_WINDOW = 2.6;   // seconds between harvests that chain
 export const COMBO_MULT_MAX = 4;
@@ -59,6 +59,6 @@ export const PAL = {
 export const LAYOUT = {
   topbar: { x: 0, y: 0, w: 1280, h: 64 },
   calendar: { x: 268, y: 8, w: 470, h: 48 },
-  well: { x: 96, y: 620 },          // centre of the well tile, radius 40
+  well: { x: 1176, y: 640 },        // centre of the well tile
   hintbar: { x: 0, y: 694, w: 1280, h: 26 },
 };

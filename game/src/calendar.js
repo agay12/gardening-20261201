@@ -28,9 +28,15 @@ export function rollWeather(rng) {
 // The whole night in one call: crops grow, weeds seed, a crow may land.
 // Returns the morning report for the HUD.
 export function dawn(calendar, world, rng) {
-  const weeds = [];
-  const weedAt = (cell) => { cell.weed = true; weeds.push(cell); };
-  const summary = advanceNight(world.grid, calendar.weather, weedAt);
+  // weeds favour bare, neglected ground; a planted bed is sometimes crowded
+  const weedRoll = (cell) => (cell.state === 'planted' ? rng() < 0.16 : false);
+  const summary = advanceNight(world.grid, calendar.weather, weedRoll);
+  const bare = world.grid.filter((c) => c.state === 'grass' || c.state === 'tilled');
+  const weedCount = Math.min(WEEDS_PER_DAWN, bare.length);
+  for (let i = 0; i < weedCount; i++) {
+    const cell = bare[Math.floor(rng() * bare.length)];
+    if (cell && !cell.weed) { cell.weed = true; summary.weeded++; }
+  }
   world.crow = null;
   let crowTile = null;
   if (calendar.day >= 2 && rng() < CROW_CHANCE) {
@@ -41,9 +47,13 @@ export function dawn(calendar, world, rng) {
       world.crow = { tile: world.grid.indexOf(crowTile), age: 0, flying: 0 };
     }
   }
-  for (const cell of world.grid) cell.pecked = world.crow && world.grid.indexOf(cell) === world.crow.tile ? cell.pecked : 0;
-  calendar.report = morningLine(calendar, summary, weeds.length, crowTile);
+  for (const cell of world.grid) {
+    if (!world.crow || world.grid.indexOf(cell) !== world.crow.tile) cell.pecked = 0;
+  }
+  calendar.report = morningLine(calendar, summary, summary.weeded, crowTile);
   calendar.reportTimer = 3.4;
+  world.stats.wilted += summary.wilted;
+  return summary;
 }
 
 function morningLine(calendar, summary, weeds, crowTile) {

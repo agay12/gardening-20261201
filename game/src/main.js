@@ -35,6 +35,8 @@ const hooks = {
 };
 
 if (shot) setShot(world, shot);
+// exposed for local play-testing and the ?shot= harness; never required to play
+window.bloomstead = world;
 
 // announce state changes to screen readers without cluttering the screen
 let lastAnnounced = '';
